@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherNow</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+    <h1>🌤️ WeatherNow</h1>
+    <p>Your City Weather Dashboard</p>
+    </header>
+
+<main>
+
+    <section class="search-section">
+        <h2>Search Your City</h2>
+
+        <form id="search-form">
+            <label for="city">Enter City Name:</label>
+
+            <input type="text" id="city"
+                placeholder="Enter city name" required>
+
+            <button type="submit">Search</button>
+        </form>
+
+        <p id="message"></p>
+    </section>
+    <section class="weather-card">
+    <h2 id="city-name">Chennai</h2>
+
+    <div id="weather-icon">☀️</div>
+
+    <h1 id="temperature">32°C</h1>
+
+    <p id="description">Sunny</p>
+
+    <p>Wind: <span id="wind">12 km/h</span></p>
+
+    <p>Humidity: <span id="humidity">65%</span></p>
+
+    <button type="button" id="toggle-btn">Change °C / °F</button>
+</section>
+
+    <section class="forecast">
+        <h2>7 Days Forecast</h2>
+        <div class="forecast-container" id="forecast-container"></div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 WeatherNow | Weather Dashboard</p>
+</footer>
+
+<script src="script.js"></script>
+
+</body>
+</html>
