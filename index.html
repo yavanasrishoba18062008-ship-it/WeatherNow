@@ -1,59 +1,119 @@
-<!DOCTYPE html><html lang="en"><head>
+<!DOCTYPE html>
+<html lang="en">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WeatherNow</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
     <header>
-    <h1>🌤️ WeatherNow</h1>
-    <p>Your City Weather Dashboard</p>
+        <h1>WeatherNow</h1>
+        <p>Check Your Daily Weather</p>
     </header>
 
-<main>
+    <main>
 
-    <section class="search-section">
-        <h2>Search Your City</h2>
+        <section class="search-section">
+            <h2>Weather Search</h2>
+            <form>
+                <input type="text" placeholder="Enter city name">
+                <button type="button">Search</button>
+            </form>
+        </section>
 
-        <form id="search-form">
-            <label for="city">Enter City Name:</label>
+        <section class="weather-card">
+            <h2>Chennai</h2>
+            <p class="date">Today's Weather</p>
 
-            <input type="text" id="city"
-                placeholder="Enter city name" required>
+            <div class="weather-icon">☀️</div>
 
-            <button type="submit">Search</button>
-        </form>
+            <h1 class="temperature">32°C</h1>
+            <p class="description">Sunny</p>
 
-        <p id="message"></p>
-    </section>
-    <section class="weather-card">
-    <h2 id="city-name">Chennai</h2>
+            <div class="weather-details">
+                <div>
+                    <h3>💨 Wind</h3>
+                    <p>12 km/h</p>
+                </div>
 
-    <div id="weather-icon">☀️</div>
+                <div>
+                    <h3>💧 Humidity</h3>
+                    <p>65%</p>
+                </div>
+            </div>
+        </section>
 
-    <h1 id="temperature">32°C</h1>
+        <section class="forecast">
+            <h2>7 Days Forecast</h2>
 
-    <p id="description">Sunny</p>
+            <div class="forecast-container">
 
-    <p>Wind: <span id="wind">12 km/h</span></p>
+                <div class="forecast-card">
+                    <h3>Monday</h3>
+                    <div class="forecast-icon">☀️</div>
+                    <p>Sunny</p>
+                    <h3>32°C</h3>
+                    <p>25°C</p>
+                </div>
 
-    <p>Humidity: <span id="humidity">65%</span></p>
+                <div class="forecast-card">
+                    <h3>Tuesday</h3>
+                    <div class="forecast-icon">🌤️</div>
+                    <p>Partly Cloudy</p>
+                    <h3>31°C</h3>
+                    <p>24°C</p>
+                </div>
 
-    <button type="button" id="toggle-btn">Change °C / °F</button>
-</section>
+                <div class="forecast-card">
+                    <h3>Wednesday</h3>
+                    <div class="forecast-icon">☁️</div>
+                    <p>Cloudy</p>
+                    <h3>29°C</h3>
+                    <p>23°C</p>
+                </div>
 
-    <section class="forecast">
-        <h2>7 Days Forecast</h2>
-        <div class="forecast-container" id="forecast-container"></div>
-    </section>
+                <div class="forecast-card">
+                    <h3>Thursday</h3>
+                    <div class="forecast-icon">🌧️</div>
+                    <p>Rainy</p>
+                    <h3>27°C</h3>
+                    <p>22°C</p>
+                </div>
 
-</main>
+                <div class="forecast-card">
+                    <h3>Friday</h3>
+                    <div class="forecast-icon">⛅</div>
+                    <p>Cloudy</p>
+                    <h3>30°C</h3>
+                    <p>24°C</p>
+                </div>
 
-<footer>
-    <p>© 2026 WeatherNow | Weather Dashboard</p>
-</footer>
+                <div class="forecast-card">
+                    <h3>Saturday</h3>
+                    <div class="forecast-icon">☀️</div>
+                    <p>Sunny</p>
+                    <h3>33°C</h3>
+                    <p>26°C</p>
+                </div>
 
-<script src="script.js"></script>
+                <div class="forecast-card">
+                    <h3>Sunday</h3>
+                    <div class="forecast-icon">🌦️</div>
+                    <p>Light Rain</p>
+                    <h3>28°C</h3>
+                    <p>23°C</p>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>© 2026 WeatherNow | All Rights Reserved</p>
+    </footer>
 
 </body>
 </html>
