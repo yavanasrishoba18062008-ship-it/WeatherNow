@@ -9,6 +9,7 @@ Technologies Used
 - CSS3
 
 Work Completed
+
 - Created the basic structure and homepage of the WeatherNow website using HTML.
 - Designed the search bar and weather information sections.
 - Applied CSS styling, colours, fonts, and background effects.
@@ -20,11 +21,13 @@ Successfully created the basic WeatherNow website with an attractive layout and 
 📅 Week 2 – Adding Functionality Using JavaScript
 
 Technologies Used
+
 - HTML5
 - CSS3
 - JavaScript
 
 Work Completed
+
 - Added city search functionality and weather details for multiple cities.
 - Implemented a 7-day weather forecast with icons and temperature details.
 - Added Celsius and Fahrenheit temperature conversion.
@@ -35,11 +38,13 @@ Week 2 Outcome
 Successfully enhanced the WeatherNow website with JavaScript functionality, weather forecasting features, and interactive elements.
 
 💻 Technologies Used
+
 - **HTML** – To create the webpage structure.
 - **CSS** – To design and style the website.
 - **JavaScript** – To add functionality and interactivity.
 
 ✨ Key Features
+
 - City-based weather search.
 - Current weather information.
 - 7-day weather forecast.
@@ -48,6 +53,7 @@ Successfully enhanced the WeatherNow website with JavaScript functionality, weat
 - Responsive webpage design.
 
 🎯 Learning Outcomes
+
 - Gained knowledge of HTML webpage development.
 - Improved CSS design and styling skills.
 - Learned JavaScript functions and event handling.

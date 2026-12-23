@@ -15,105 +15,49 @@
 
     <main>
 
-        <section class="search-section">
-            <h2>Weather Search</h2>
-            <form>
-                <input type="text" placeholder="Enter city name">
-                <button type="button">Search</button>
-            </form>
-        </section>
+    <section class="search-section">
+          <h2>Weather Search</h2>
 
-        <section class="weather-card">
-            <h2>Chennai</h2>
-            <p class="date">Today's Weather</p>
+        <form onsubmit="searchCity(event)">
+           <input type="text" id="searchInput" placeholder="Enter city name">
+           <button type="submit">Search</button>
+        </form>
 
-            <div class="weather-icon">☀️</div>
+        <p id="error"></p>
+    </section>
 
-            <h1 class="temperature">32°C</h1>
-            <p class="description">Sunny</p>
+    <section class="weather-card">
+        <h2 id="city">Chennai</h2>
+        <p class="date">Today's Weather</p>
+        <div class="weather-icon" id="weatherIcon">☀️</div>
+        <h1 class="temperature" id="temperature">32°C</h1>
+        <button id="unitToggle" onclick="toggleTemperature()">Show °F</button>
+        <p class="description" id="description">Sunny</p>
+      <div class="weather-details">
+        <div>
+            <h3>💨 Wind</h3>
+            <p id="windSpeed">12 km/h</p>
+        </div>
 
-            <div class="weather-details">
-                <div>
-                    <h3>💨 Wind</h3>
-                    <p>12 km/h</p>
-                </div>
+        <div>
+            <h3>💧 Humidity</h3>
+            <p id="humidity">65%</p>
+        </div>
 
-                <div>
-                    <h3>💧 Humidity</h3>
-                    <p>65%</p>
-                </div>
-            </div>
-        </section>
-
-        <section class="forecast">
+      </div>
+    </section>
+    <section class="forecast">
+        <div class="forecast-main-box">
             <h2>7 Days Forecast</h2>
-
-            <div class="forecast-container">
-
-                <div class="forecast-card">
-                    <h3>Monday</h3>
-                    <div class="forecast-icon">☀️</div>
-                    <p>Sunny</p>
-                    <h3>32°C</h3>
-                    <p>25°C</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Tuesday</h3>
-                    <div class="forecast-icon">🌤️</div>
-                    <p>Partly Cloudy</p>
-                    <h3>31°C</h3>
-                    <p>24°C</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Wednesday</h3>
-                    <div class="forecast-icon">☁️</div>
-                    <p>Cloudy</p>
-                    <h3>29°C</h3>
-                    <p>23°C</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Thursday</h3>
-                    <div class="forecast-icon">🌧️</div>
-                    <p>Rainy</p>
-                    <h3>27°C</h3>
-                    <p>22°C</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Friday</h3>
-                    <div class="forecast-icon">⛅</div>
-                    <p>Cloudy</p>
-                    <h3>30°C</h3>
-                    <p>24°C</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Saturday</h3>
-                    <div class="forecast-icon">☀️</div>
-                    <p>Sunny</p>
-                    <h3>33°C</h3>
-                    <p>26°C</p>
-                </div>
-
-                <div class="forecast-card">
-                    <h3>Sunday</h3>
-                    <div class="forecast-icon">🌦️</div>
-                    <p>Light Rain</p>
-                    <h3>28°C</h3>
-                    <p>23°C</p>
-                </div>
-
-            </div>
-        </section>
-
+            <div class="forecast-container" id="forecast"></div>
+        </div>
+    </section>
     </main>
 
     <footer>
         <p>© 2026 WeatherNow | All Rights Reserved</p>
     </footer>
+    <script src="script.js"></script>
 
 </body>
 </html>

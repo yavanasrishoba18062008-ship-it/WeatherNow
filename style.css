@@ -6,15 +6,17 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #f0efff;
+    background: linear-gradient(135deg, #fff1eb, #e6f0ff, #f3e8ff);
+    background-attachment: fixed;
     color: #25254a;
 }
 
 header {
-    background: linear-gradient(135deg, #4834d4, #6c63ff);
-    color: white;
     text-align: center;
-    padding: 30px 15px;
+    background: linear-gradient(135deg, #2193b0, #6dd5ed);
+    color: white;
+    border-radius: 20px;
+    padding: 25px;
 }
 
 header h1 {
@@ -123,45 +125,68 @@ button:hover {
     margin-bottom: 35px;
 }
 
-.forecast h2 {
+.forecast-main-box {
+    background: linear-gradient(135deg, #e6e3ff, #ffffff);
+    padding: 30px 25px;
+    border: 2px solid #c8c2ff;
+    border-radius: 25px;
+    box-shadow: 0 8px 25px rgba(72, 52, 212, 0.15);
+    margin-top: 25px;
+}
+
+.forecast-main-box h2 {
     text-align: center;
-    margin-bottom: 25px;
+    color: #4834d4;
     font-size: 28px;
-}
-
-.forecast-container {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
-    gap: 15px;
-}
-
-.forecast-card {
-    background: white;
-    padding: 20px 10px;
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-    transition: transform 0.3s;
-}
-
-.forecast-card:hover {
-    transform: translateY(-5px);
+    margin-bottom: 25px;
 }
 
 .forecast-card h3 {
     color: #4834d4;
     font-size: 17px;
-}
-
-.forecast-card p {
-    margin: 8px 0;
-    color: #666;
+    margin-bottom: 10px;
+    transition: 0.3s;
 }
 
 .forecast-icon {
     font-size: 38px;
     margin: 12px 0;
+    transition: 0.3s;
 }
+
+.forecast-card p {
+    margin: 8px 0;
+    color: #666;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.forecast-card h3:last-of-type {
+    font-size: 21px;
+    margin-top: 10px;
+}
+
+.forecast-card:hover h3,
+.forecast-card:hover p {
+    color: white;
+}
+
+.forecast-card:hover .forecast-icon {
+    transform: scale(1.2);
+}
+
+@media (max-width: 900px) {
+    .forecast-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .forecast-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
 
 footer {
     background: #25254a;
@@ -195,4 +220,73 @@ footer {
     .temperature {
         font-size: 45px;
     }
+}
+#error {
+    color: red;
+    margin-top: 12px;
+    font-size: 14px;
+}
+
+.forecast-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+}
+
+.forecast-card {
+    background: white;
+    padding: 20px 10px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    transition: transform 0.3s;
+}
+
+.forecast-card:hover {
+    transform: translateY(-10px) scale(1.04);
+    background: linear-gradient(135deg, #6c63ff, #4834d4);
+    border-color: #ffffff;
+    box-shadow: 0 12px 25px rgba(72, 52, 212, 0.3);
+}
+
+.forecast-card:hover h3,
+.forecast-card:hover p {
+    color: #ffffff !important;
+    opacity: 1;
+}
+
+.forecast-card:hover .forecast-icon {
+    transform: scale(1.2);
+    opacity: 1;
+}
+
+@media (max-width: 900px) {
+    .forecast-container {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .forecast-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+#unitToggle {
+    margin: 15px 0;
+    padding: 10px 22px;
+    background: linear-gradient(135deg, #6c63ff, #4834d4);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+#unitToggle:hover {
+    background: #25254a;
+    transform: scale(1.08);
+    box-shadow: 0 5px 15px rgba(72, 52, 212, 0.3);
 }
