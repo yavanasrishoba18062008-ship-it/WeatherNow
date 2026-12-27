@@ -60,8 +60,29 @@ Successfully enhanced the WeatherNow website with JavaScript functionality, weat
 - Practised responsive web design.
 - Improved frontend development skills.
 
+📅 Week 3 – Real-Time Weather Integration Using API
+
+Technologies Used
+- HTML5
+- CSS3
+- JavaScript
+- Open-Meteo API
+
+Work Completed
+- Integrated the Open-Meteo API to fetch real-time weather information.
+- Implemented city search functionality for cities around the world.
+- Displayed live temperature, weather conditions, humidity, and wind speed.
+- Added a 7-day weather forecast using API data.
+- Implemented Celsius and Fahrenheit temperature conversion.
+- Added error handling for invalid city names.
+- Updated the website to display dynamic weather information without manually stored data.
+
+Week 3 Outcome
+Successfully integrated a real-time weather API into the WeatherNow website. Users can now search for different cities worldwide and view their current weather conditions and 7-day forecast.
+
 📌 Project Progress
 - **Week 1:** Basic website development using HTML and CSS.
 - **Week 2:** Adding interactive functionality using JavaScript.
+- **Week 3:** Real-time weather integration using Open-Meteo API.
 
-**Status: Week 1 and Week 2 Completed Successfully.**
+**Status: Week 1, Week 2 and Week 3 Completed Successfully.**
