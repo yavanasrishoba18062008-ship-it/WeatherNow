@@ -1,7 +1,17 @@
 
-let temperatureUnit = "C";
-let currentCity = "Chennai";
+let temperatureUnit = localStorage.getItem("temperatureUnit") || "C";
+let currentCity = localStorage.getItem("currentCity") || "Chennai";
 
+let currentLocation = null;
+let savedCities = [];
+
+try {
+    savedCities = JSON.parse(
+        localStorage.getItem("savedCities")
+    ) || [];
+} catch (error) {
+    savedCities = [];
+}
 function convertTemperature(celsius) {
     const temp = temperatureUnit === "F"
         ? (celsius * 9 / 5) + 32
@@ -44,13 +54,13 @@ async function getCityCoordinates(cityName) {
     return data.results[0];
 }
 
-async function displayWeather(cityName) {
+async function displayWeather(cityName, coordinates = null) {
     const error = document.getElementById("error");
 
     error.innerText = "Loading weather details...";
 
     try {
-        const location = await getCityCoordinates(cityName);
+        const location = coordinates || await getCityCoordinates(cityName);
 
         const url =
             `https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,relative_humidity_2m,wind_speed_10m,weather_code&daily=weather_code,temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=7&wind_speed_unit=kmh`;
@@ -64,6 +74,13 @@ async function displayWeather(cityName) {
         const data = await response.json();
 
         currentCity = location.name;
+        currentLocation = {
+            name: location.name,
+            latitude: location.latitude,
+            longitude: location.longitude
+        };
+        localStorage.setItem("currentCity", currentCity);
+        localStorage.setItem("temperatureUnit", temperatureUnit);
 
         error.innerText = "";
 
@@ -141,6 +158,7 @@ function displayForecast(forecast) {
 
 function toggleTemperature() {
     temperatureUnit = temperatureUnit === "C" ? "F" : "C";
+    localStorage.setItem("temperatureUnit", temperatureUnit);
     displayWeather(currentCity);
 }
 
@@ -159,4 +177,88 @@ function searchCity(event) {
 
     displayWeather(input);
 }
-displayWeather("Chennai");
+
+function saveCity() {
+
+    if (!currentLocation) {
+        alert("Please load a city first!");
+        return;
+    }
+
+    const exists = savedCities.some(city =>
+        city.name.toLowerCase() ===
+        currentLocation.name.toLowerCase()
+    );
+
+    if (exists) {
+        alert("City already saved!");
+        return;
+    }
+
+    savedCities.push(currentLocation);
+
+    localStorage.setItem(
+        "savedCities",
+        JSON.stringify(savedCities)
+    );
+    renderSavedCities();
+
+    alert(currentLocation.name + " saved successfully!");
+}
+
+function renderSavedCities() {
+
+    const container = document.getElementById("savedCities");
+
+    container.innerHTML = "";
+
+    savedCities.forEach(city => {
+
+        const chip = document.createElement("div");
+        chip.className = "saved-city-chip";
+
+        const cityButton = document.createElement("button");
+        cityButton.type = "button";
+        cityButton.className = "saved-city-name";
+        cityButton.textContent = city.name;
+
+        cityButton.addEventListener("click", () => {
+            displayWeather(city.name, city);
+        });
+
+        const removeButton = document.createElement("button");
+        removeButton.type = "button";
+        removeButton.className = "remove-city";
+        removeButton.textContent = "×";
+        removeButton.setAttribute("aria-label", "Remove " + city.name);
+
+        removeButton.addEventListener("click", () => {
+            removeSavedCity(city.name);
+        });
+
+        chip.appendChild(cityButton);
+        chip.appendChild(removeButton);
+
+        container.appendChild(chip);
+    });
+}
+
+function removeSavedCity(cityName) {
+
+    savedCities = savedCities.filter(city =>
+        city.name.toLowerCase() !== cityName.toLowerCase()
+    );
+
+    localStorage.setItem(
+        "savedCities",
+        JSON.stringify(savedCities)
+    );
+
+    renderSavedCities();
+}
+
+document.getElementById("saveCityBtn")
+    .addEventListener("click", saveCity);
+
+displayWeather(currentCity);
+renderSavedCities();

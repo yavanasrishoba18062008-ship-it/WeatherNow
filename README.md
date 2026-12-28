@@ -16,6 +16,7 @@ Work Completed
 - Created a clean and user-friendly webpage layout.
 
 Week 1 Outcome
+
 Successfully created the basic WeatherNow website with an attractive layout and styling using HTML and CSS.
 
 📅 Week 2 – Adding Functionality Using JavaScript
@@ -35,6 +36,7 @@ Work Completed
 - Improved the website with responsive design and colourful styling.
 
 Week 2 Outcome
+
 Successfully enhanced the WeatherNow website with JavaScript functionality, weather forecasting features, and interactive elements.
 
 💻 Technologies Used
@@ -63,12 +65,14 @@ Successfully enhanced the WeatherNow website with JavaScript functionality, weat
 📅 Week 3 – Real-Time Weather Integration Using API
 
 Technologies Used
+
 - HTML5
 - CSS3
 - JavaScript
 - Open-Meteo API
 
 Work Completed
+
 - Integrated the Open-Meteo API to fetch real-time weather information.
 - Implemented city search functionality for cities around the world.
 - Displayed live temperature, weather conditions, humidity, and wind speed.
@@ -78,11 +82,39 @@ Work Completed
 - Updated the website to display dynamic weather information without manually stored data.
 
 Week 3 Outcome
+
 Successfully integrated a real-time weather API into the WeatherNow website. Users can now search for different cities worldwide and view their current weather conditions and 7-day forecast.
 
-📌 Project Progress
-- **Week 1:** Basic website development using HTML and CSS.
-- **Week 2:** Adding interactive functionality using JavaScript.
-- **Week 3:** Real-time weather integration using Open-Meteo API.
+📅 Week 4 – Saved Cities, Responsive Polish & Deployment
 
-**Status: Week 1, Week 2 and Week 3 Completed Successfully.**
+Technologies Used
+
+- HTML5
+- CSS3
+- JavaScript
+- Local Storage
+
+Work Completed
+
+- Added a Save City button to save favourite cities.
+- Stored saved city details using Local Storage.
+- Displayed saved cities as clickable buttons.
+- Added the option to remove saved cities.
+- Prevented duplicate cities from being saved.
+- Implemented last searched city persistence.
+- Saved the selected temperature unit (Celsius/Fahrenheit).
+- Improved responsive design for desktop, laptop, tablet, and mobile screens.
+- Added keyboard focus styles for better accessibility.
+
+Week 4 Outcome
+
+Successfully implemented saved cities functionality, Local Storage persistence, and responsive design to improve the WeatherNow user experience.
+
+📌 Project Progress
+
+- Week 1: Basic website development using HTML and CSS.
+- Week 2: Interactive functionality using JavaScript.
+- Week 3: Real-time weather integration using Open-Meteo API.
+- Week 4: Saved cities, Local Storage, and responsive design.
+
+**Status: Week 1, Week 2, Week 3 and Week 4 Completed successfully.**
